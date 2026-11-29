@@ -107,7 +107,13 @@ class HandoverError(Exception):
 
 
 def out(msg=""):
-    print(msg, flush=True)
+    try:
+        print(msg, flush=True)
+    except OSError:  # whoever reads the output went away (e.g. piped into head): keep working quietly
+        try:
+            os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        except OSError:
+            pass
 
 
 def warn(msg):

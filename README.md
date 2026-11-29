@@ -153,7 +153,7 @@ It's an instruction to the agent, not a lock. In testing even a free model follo
 ## Limits
 
 - **The early 85% warning needs Claude Code's status line**, which terminal Claude Code runs and the desktop app's Code tab doesn't. The automatic zip *at* the limit is a hook. Hooks run in the desktop app too, but the limit hook itself was tested in terminal Claude Code, because a real usage limit can't be triggered on demand.
-- **Google Drive:** share as *Anyone with the link*. Free Drive holds 15 GB. The download code was tested against a simulated Drive page, not a real Drive link yet.
+- **Google Drive:** share as *Anyone with the link*. Free Drive holds 15 GB. Real Drive links are tested, with a 3 MB pack. For files over about 100 MB, Drive first shows a "can't scan this file for viruses" page. The tool clicks through that automatically, but so far that's only been tested against a copy of the page, not live Drive.
 - **Identical renders need the same tool versions** (ffmpeg, Chrome, HyperFrames) on both sides. The check lists which tools are missing.
 - **Licences** for fonts, stock and music are between you and your friend.
 - **Not packed:** symbolic links. Pack the real files instead.
@@ -173,6 +173,7 @@ On Windows 11, with demo editing jobs (real footage, render and check scripts, p
 | Fresh job, free model, **paid steps described last** | Read the rule, set up the handover itself, ran **both paid tools first** (voice 09:39:45, music 09:39:48, grade 09:43:27) |
 | Friend's side, a needed tool isn't installed | Flagged it MISSING, blocked that step, did the free step, installed nothing |
 | Friend's side in Claude Code, opening the automatic zip | All files matched, continued from the right step, asked only about the owner's paid plugin |
+| Friend's side, `/handover <real Google Drive link>` | Downloaded the zip identical to the upload; all 8 files matched their fingerprints |
 
 Plus 23 automated tests: lossless round trip (including a 4 GB+ file), damaged and tampered packs, path escapes, keys, the Drive download page, the warning and limit hooks, and install/uninstall restoring your settings byte for byte.
 
